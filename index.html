@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arid Ahsan Dodul's data annotation portfolio. Image annotation, video tracking, audio and text examples, and export checks.">
+  <title>Arid Ahsan Dodul | Data Annotator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap bar">
+      <div class="name"><span class="mark" aria-hidden="true"></span>Arid Ahsan Dodul</div>
+      <nav aria-label="Contact and profiles">
+        <a class="out" href="https://www.linkedin.com/in/arid-ahsan-dodul/">LinkedIn</a>
+        <a class="out" href="https://github.com/aridahsandodul">GitHub</a>
+        <a class="button email" href="mailto:aridahsandodul@gmail.com">Email me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1><span class="visually-hidden">Arid Ahsan Dodul, </span>Data <span class="selection">Annotator</span></h1>
+      <p>I do image, video, and audio annotation, and validate the exported data for structural errors.</p>
+    </div>
+
+    <article class="project" aria-labelledby="portfolio">
+      <div class="description">
+        <h2 id="portfolio">Portfolio</h2>
+        <p>I annotated the same 10 images in CVAT, Supervisely, Label Studio, and Labelbox. I also did polygons and masks on 5 of those images in Roboflow.</p>
+        <dl>
+          <div><dt>Video</dt><dd>6 fish tracks over 300 frames in CVAT</dd></div>
+          <div><dt>Audio</dt><dd>323 regions on 12 clips in Label Studio</dd></div>
+          <div><dt>Text</dt><dd>405 entity spans on 22 abstracts in Label Studio</dd></div>
+          <div><dt>Export formats</dt><dd>Datumaro JSON for all image types; COCO for bounding boxes, polygons, and masks</dd></div>
+        </dl>
+        <div class="links">
+          <a class="button out" href="https://github.com/aridahsandodul/fish-annotation-portfolio">Portfolio</a>
+          <a class="out" href="https://github.com/aridahsandodul/fish-annotation-portfolio/blob/3d65e1e039074251ed9483d96f0f077383586c01/MODALITY_CASE_STUDIES.md">Text and Audio Examples</a>
+        </div>
+      </div>
+
+      <div class="examples">
+        <fieldset>
+          <legend class="visually-hidden">CVAT image examples</legend>
+          <input class="visually-hidden" type="radio" name="example" id="polygon" aria-describedby="polygon-caption" checked>
+          <label for="polygon">Polygon</label>
+          <input class="visually-hidden" type="radio" name="example" id="points" aria-describedby="points-caption">
+          <label for="points">Keypoints</label>
+          <input class="visually-hidden" type="radio" name="example" id="box" aria-describedby="box-caption">
+          <label for="box">Bounding box</label>
+          <figure class="polygon">
+            <a href="polygon.jpg"><img src="polygon.jpg" width="1071" height="649" alt="Yellow points trace a fish's outline in CVAT, including the fork in its tail."></a>
+            <figcaption id="polygon-caption">This fish was traced using 57 points, with the points close to each other near the fins and where the tail forks.</figcaption>
+          </figure>
+          <figure class="points">
+            <a href="keypoints.jpg"><img src="keypoints.jpg" width="1080" height="680" alt="A fish in CVAT with 5 linked points."></a>
+            <figcaption id="points-caption">I moved the point for the dorsal fin forward, to the first spine.</figcaption>
+          </figure>
+          <figure class="box">
+            <a href="box.jpg"><img src="box.jpg" width="800" height="600" alt="A purple bounding box around a fish seen end-on in CVAT."></a>
+            <figcaption id="box-caption">The body posture of this fish is indeterminate, because it's hard to tell from the angle whether its body is curved.</figcaption>
+          </figure>
+        </fieldset>
+      </div>
+    </article>
+
+    <article class="project checks" aria-labelledby="qa">
+      <div class="description">
+        <h2 id="qa">Validation scripts</h2>
+        <p>I used 3 scripts to validate data. They read Label Studio export files to detect nested regions, and compare video bounding-box counts in the CVAT XML and the Datumaro JSON exports.</p>
+        <dl>
+          <div><dt>Tools</dt><dd>Python and NumPy</dd></div>
+          <div><dt>Inputs</dt><dd>Label Studio JSON, WAV, CVAT XML, and Datumaro JSON</dd></div>
+        </dl>
+        <p>All 3 scripts caught the errors that had already been detected manually, and reported no errors on the finished exports.</p>
+        <div class="links">
+          <a class="button out" href="https://github.com/aridahsandodul/annotation-export-qa">Validation Tools</a>
+          <a class="out" href="https://github.com/aridahsandodul/annotation-export-qa/blob/54c10ce4a75a4f124a2a9fde4df0b5021a6a51b4/docs/CHECKS_THAT_WERE_WRONG.md">Issues in 5 Checks</a>
+        </div>
+      </div>
+
+      <figure class="example-qa">
+        <div class="timeline" role="img" aria-label="Example of a 0.58-second overlap between a speaker region and a non-speech region.">
+          <div class="intervals" aria-hidden="true">
+            <div class="length">0.58 s</div>
+            <div class="speaker">Speaker</div>
+            <div class="sound">Non-speech</div>
+          </div>
+        </div>
+        <figcaption>The original validation script didn't report this 0.58-second overlap, but the updated script does, and reports partial overlaps as well.</figcaption>
+      </figure>
+    </article>
+
+    <p class="credit">Cropped screenshots of CVAT annotations by Arid Ahsan Dodul. Images by underwater fish (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) from the <a href="https://universe.roboflow.com/underwater-fish/underwater-fish-detection-izi1l">UnderWater Fish Detection v6</a> dataset.</p>
+  </main>
+  <footer class="wrap">
+    <h2>Contact</h2>
+    <p>I'm in Dhaka, Bangladesh (UTC+6). I'm available for data annotation and QA jobs remotely. If you're looking for a data annotator, label validator, or someone to document guidelines, feel free to talk with me about your project or position.</p>
+    <div class="links">
+      <a href="mailto:aridahsandodul@gmail.com">aridahsandodul@gmail.com</a>
+      <a class="out" href="https://www.linkedin.com/in/arid-ahsan-dodul/">LinkedIn</a>
+    </div>
+  </footer>
+</body>
+</html>
