@@ -26,30 +26,14 @@
     </div>
 
     <article class="project" aria-labelledby="portfolio">
-      <div class="description">
+      <div class="overview">
         <h2 id="portfolio">Portfolio</h2>
         <p>I annotated the same 10 images in CVAT, Supervisely, Label Studio, and Labelbox. I also did polygons and masks on 5 of those images in Roboflow.</p>
-        <dl>
-          <div><dt>Video</dt><dd>6 fish tracks over 300 frames in CVAT</dd></div>
-          <div><dt>Audio</dt><dd>323 regions on 12 clips in Label Studio</dd></div>
-          <div><dt>Text</dt><dd>405 entity spans on 22 abstracts in Label Studio</dd></div>
-          <div><dt>Export formats</dt><dd>Datumaro JSON for all image types; COCO for bounding boxes, polygons, and masks</dd></div>
-        </dl>
-        <div class="links">
-          <a class="button out" href="https://github.com/aridahsandodul/fish-annotation-portfolio">Portfolio</a>
-          <a class="out" href="https://github.com/aridahsandodul/fish-annotation-portfolio/blob/3d65e1e039074251ed9483d96f0f077383586c01/MODALITY_CASE_STUDIES.md">Text and Audio Examples</a>
-        </div>
       </div>
 
       <div class="examples">
         <fieldset>
           <legend class="visually-hidden">CVAT image examples</legend>
-          <input class="visually-hidden" type="radio" name="example" id="polygon" aria-describedby="polygon-caption" checked>
-          <label for="polygon">Polygon</label>
-          <input class="visually-hidden" type="radio" name="example" id="points" aria-describedby="points-caption">
-          <label for="points">Keypoints</label>
-          <input class="visually-hidden" type="radio" name="example" id="box" aria-describedby="box-caption">
-          <label for="box">Bounding box</label>
           <figure class="polygon">
             <a href="polygon.jpg"><img src="polygon.jpg" width="1071" height="649" alt="Yellow points trace a fish's outline in CVAT, including the fork in its tail."></a>
             <figcaption id="polygon-caption">This fish was traced using 57 points, with the points close to each other near the fins and where the tail forks.</figcaption>
@@ -62,23 +46,35 @@
             <a href="box.jpg"><img src="box.jpg" width="800" height="600" alt="A purple bounding box around a fish seen end-on in CVAT."></a>
             <figcaption id="box-caption">The body posture of this fish is indeterminate, because it's hard to tell from the angle whether its body is curved.</figcaption>
           </figure>
+          <div class="choices">
+            <input class="visually-hidden" type="radio" name="example" id="polygon" aria-describedby="polygon-caption" checked>
+            <label for="polygon">Polygon</label>
+            <input class="visually-hidden" type="radio" name="example" id="points" aria-describedby="points-caption">
+            <label for="points">Keypoints</label>
+            <input class="visually-hidden" type="radio" name="example" id="box" aria-describedby="box-caption">
+            <label for="box">Bounding box</label>
+          </div>
         </fieldset>
+      </div>
+
+      <div class="description">
+        <dl>
+          <div><dt>Video</dt><dd>6 fish tracks over 300 frames in CVAT</dd></div>
+          <div><dt>Audio</dt><dd>323 regions on 12 clips in Label Studio</dd></div>
+          <div><dt>Text</dt><dd>405 entity spans on 22 abstracts in Label Studio</dd></div>
+          <div><dt>Export formats</dt><dd>Datumaro JSON for all image types; COCO for bounding boxes, polygons, and masks</dd></div>
+        </dl>
+        <div class="links">
+          <a class="button out" href="https://github.com/aridahsandodul/fish-annotation-portfolio">Portfolio</a>
+          <a class="out" href="https://github.com/aridahsandodul/fish-annotation-portfolio/blob/3d65e1e039074251ed9483d96f0f077383586c01/MODALITY_CASE_STUDIES.md">Text and Audio Examples</a>
+        </div>
       </div>
     </article>
 
     <article class="project checks" aria-labelledby="qa">
-      <div class="description">
+      <div class="overview">
         <h2 id="qa">Validation scripts</h2>
         <p>I used 3 scripts to validate data. They read Label Studio export files to detect nested regions, and compare video bounding-box counts in the CVAT XML and the Datumaro JSON exports.</p>
-        <dl>
-          <div><dt>Tools</dt><dd>Python and NumPy</dd></div>
-          <div><dt>Inputs</dt><dd>Label Studio JSON, WAV, CVAT XML, and Datumaro JSON</dd></div>
-        </dl>
-        <p>All 3 scripts caught the errors that had already been detected manually, and reported no errors on the finished exports.</p>
-        <div class="links">
-          <a class="button out" href="https://github.com/aridahsandodul/annotation-export-qa">Validation Tools</a>
-          <a class="out" href="https://github.com/aridahsandodul/annotation-export-qa/blob/54c10ce4a75a4f124a2a9fde4df0b5021a6a51b4/docs/CHECKS_THAT_WERE_WRONG.md">Issues in 5 Checks</a>
-        </div>
       </div>
 
       <figure class="example-qa">
@@ -91,6 +87,18 @@
         </div>
         <figcaption>The original validation script didn't report this 0.58-second overlap, but the updated script does, and reports partial overlaps as well.</figcaption>
       </figure>
+
+      <div class="description">
+        <dl>
+          <div><dt>Tools</dt><dd>Python and NumPy</dd></div>
+          <div><dt>Inputs</dt><dd>Label Studio JSON, WAV, CVAT XML, and Datumaro JSON</dd></div>
+        </dl>
+        <p>All 3 scripts caught the errors that had already been detected manually, and reported no errors on the finished exports.</p>
+        <div class="links">
+          <a class="button out" href="https://github.com/aridahsandodul/annotation-export-qa">Validation Tools</a>
+          <a class="out" href="https://github.com/aridahsandodul/annotation-export-qa/blob/54c10ce4a75a4f124a2a9fde4df0b5021a6a51b4/docs/CHECKS_THAT_WERE_WRONG.md">Issues in 5 Checks</a>
+        </div>
+      </div>
     </article>
 
     <p class="credit">Cropped screenshots of CVAT annotations by Arid Ahsan Dodul. Images by underwater fish (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) from the <a href="https://universe.roboflow.com/underwater-fish/underwater-fish-detection-izi1l">UnderWater Fish Detection v6</a> dataset.</p>

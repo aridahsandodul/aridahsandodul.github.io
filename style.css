@@ -25,6 +25,7 @@ a {
   color: var(--teal);
   text-underline-offset: .22em;
   text-decoration-thickness: .075em;
+  scroll-margin-block: 12px;
 }
 
 :focus-visible, input:focus-visible + label {
@@ -32,8 +33,8 @@ a {
   outline-offset: 4px;
 }
 
-.description .links a { scroll-margin-block: 12px; }
 input:focus-visible + label { outline-offset: -3px; }
+input:checked:focus-visible + label { outline-color: white; outline-offset: -5px; }
 
 .wrap {
   width: min(69rem, 90%);
@@ -190,9 +191,11 @@ h1 {
 .project {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  grid-template-areas: "example details";
+  grid-template-areas:
+    "example overview"
+    "example details";
   align-items: center;
-  gap: clamp(1.75rem, 3.35vw, 3rem);
+  column-gap: clamp(1.75rem, 3.35vw, 3rem);
   padding: clamp(1.25rem, 2.45vw, 2rem);
   background: white;
   border: 1px solid var(--edge);
@@ -202,7 +205,8 @@ h1 {
 
 .project + .project { margin-top: 1.75rem; }
 .project > *, fieldset figure, fieldset label { min-width: 0; }
-.description { grid-area: details; }
+.overview { grid-area: overview; align-self: end; }
+.description { grid-area: details; align-self: start; }
 .examples, .example-qa { grid-area: example; }
 
 h2 {
@@ -212,7 +216,7 @@ h2 {
   letter-spacing: -.04em;
 }
 
-.description p {
+.project p {
   margin-top: .85rem;
   color: var(--text);
   text-wrap: pretty;
@@ -250,8 +254,20 @@ fieldset {
   min-width: 0;
   border: none;
   display: grid;
-  grid-template-columns: 1fr 1fr 1.2fr;
   gap: .45rem;
+}
+
+.choices {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: inherit;
+}
+
+.choices input {
+  height: 100%;
+  margin: 0;
+  scroll-margin-block: 8px;
 }
 
 label {
@@ -268,23 +284,25 @@ label {
   cursor: pointer;
 }
 
-label:hover { border-color: var(--accent); }
+label:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 input:checked + label {
-  background: #dcf5ed;
-  color: #00584d;
-  border-color: var(--accent);
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
 }
 
 fieldset figure {
-  grid-column: 1 / -1;
-  grid-row: 1;
   display: none;
   margin-bottom: .4rem;
 }
 
-#polygon:checked ~ .polygon,
-#points:checked ~ .points,
-#box:checked ~ .box {
+fieldset:has(#polygon:checked) .polygon,
+fieldset:has(#points:checked) .points,
+fieldset:has(#box:checked) .box {
   display: block;
 }
 
@@ -396,10 +414,12 @@ footer p { max-width: 68ch; }
   .wrap { width: min(92%, 44rem); }
   .project {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "details" "example";
-    gap: 1.5rem;
+    grid-template-areas: "overview" "example" "details";
+    row-gap: 1.5rem;
     padding: clamp(1rem, 4vw, 2rem);
   }
+  h1 { font-size: min(11.1vw, 1.95rem + 3.1vw); }
+  .description dl { margin-top: 0; }
   .bar { min-height: 4.75rem; }
   nav, .links { gap: .4rem 1.15rem; }
   .intro p { max-width: 34em; }
@@ -414,7 +434,6 @@ footer p { max-width: 68ch; }
   .bar { padding: 1rem 0 .75rem; }
   nav { width: 100%; }
   .email { margin-left: auto; padding-inline: .95rem; }
-  h1 { font-size: 11.1vw; }
   .intro { padding: 2rem 0 1.65rem; }
   .intro p { margin-top: .9rem; }
   .project { border-radius: 1rem; }
@@ -444,6 +463,6 @@ footer p { max-width: 68ch; }
 @media print {
   .masthead, body { background: white; }
   .project { break-inside: avoid; box-shadow: none; }
-  label { display: none; }
+  .choices { display: none; }
   .timeline { print-color-adjust: exact; }
 }
