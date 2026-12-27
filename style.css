@@ -306,6 +306,11 @@ fieldset:has(#box:checked) .box {
   display: block;
 }
 
+@supports not selector(:has(*)) {
+  fieldset .polygon { display: block; }
+  .choices { display: none; }
+}
+
 figure a {
   display: block;
   border-radius: .8rem;

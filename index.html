@@ -3,8 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Arid Ahsan Dodul's data annotation portfolio. Image annotation, video tracking, audio and text examples, and export checks.">
+  <meta name="description" content="I do image, video, and audio annotation, and validate the exported data for structural errors.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aridahsandodul.github.io/">
+  <meta property="og:title" content="Arid Ahsan Dodul | Data Annotator">
+  <meta property="og:description" content="I do image, video, and audio annotation, and validate the exported data for structural errors.">
+  <meta property="og:image" content="https://aridahsandodul.github.io/polygon.jpg">
+  <meta property="og:image:width" content="1071">
+  <meta property="og:image:height" content="649">
   <title>Arid Ahsan Dodul | Data Annotator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2036%2036%22%3E%3Crect%20width=%2236%22%20height=%2236%22%20rx=%2210.4%22%20fill=%22%23112e32%22/%3E%3Cpath%20fill=%22none%22%20stroke=%22%237ee4cb%22%20stroke-width=%222%22%20d=%22M15%208H8V15M21%208H28V15M8%2021V28H15M28%2021V28H21%22/%3E%3Ccircle%20cx=%2218%22%20cy=%2218%22%20r=%223.6%22%20fill=%22%23ffda56%22/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,6 +31,7 @@
     <div class="intro">
       <h1><span class="visually-hidden">Arid Ahsan Dodul, </span>Data <span class="selection">Annotator</span></h1>
       <p>I do image, video, and audio annotation, and validate the exported data for structural errors.</p>
+      <p>In my most recent annotation role, I spent 8 months annotating images and video for a commercial client using CVAT. I handled 1,200-1,300 images per day and reviewed a teammate's annotations alongside my own.</p>
     </div>
 
     <article class="project" aria-labelledby="portfolio">
@@ -35,7 +44,7 @@
         <fieldset>
           <legend class="visually-hidden">CVAT image examples</legend>
           <figure class="polygon">
-            <a href="polygon.jpg"><img src="polygon.jpg" width="1071" height="649" alt="Yellow points trace a fish's outline in CVAT, including the fork in its tail."></a>
+            <a href="polygon.jpg"><img src="polygon.jpg" width="1071" height="649" alt="A fish in CVAT traced with 57 points."></a>
             <figcaption id="polygon-caption">This fish was traced using 57 points, with the points close to each other near the fins and where the tail forks.</figcaption>
           </figure>
           <figure class="points">
@@ -43,7 +52,7 @@
             <figcaption id="points-caption">I moved the point for the dorsal fin forward, to the first spine.</figcaption>
           </figure>
           <figure class="box">
-            <a href="box.jpg"><img src="box.jpg" width="800" height="600" alt="A purple bounding box around a fish seen end-on in CVAT."></a>
+            <a href="box.jpg"><img src="box.jpg" width="800" height="600" alt="A fish in CVAT in a purple bounding box, seen end-on."></a>
             <figcaption id="box-caption">The body posture of this fish is indeterminate, because it's hard to tell from the angle whether its body is curved.</figcaption>
           </figure>
           <div class="choices">
@@ -78,14 +87,14 @@
       </div>
 
       <figure class="example-qa">
-        <div class="timeline" role="img" aria-label="Example of a 0.58-second overlap between a speaker region and a non-speech region.">
+        <div class="timeline" role="img" aria-label="A speaker region overlapping a non-speech region by 0.58 seconds.">
           <div class="intervals" aria-hidden="true">
             <div class="length">0.58 s</div>
             <div class="speaker">Speaker</div>
             <div class="sound">Non-speech</div>
           </div>
         </div>
-        <figcaption>The original validation script didn't report this 0.58-second overlap, but the updated script does, and reports partial overlaps as well.</figcaption>
+        <figcaption>The original validation script didn't report this 0.58-second overlap, but the updated script does, and reports partial overlaps as well. Not to scale.</figcaption>
       </figure>
 
       <div class="description">
